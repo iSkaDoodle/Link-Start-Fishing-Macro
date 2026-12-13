@@ -9,11 +9,11 @@ import cv2
 from window import Grabber, roblox_client
 
 
-def select(root: tk.Tk, kind: str, callback) -> None:
+def select(root: tk.Tk, kind: str, callback) -> tk.Toplevel | None:
     client = roblox_client()
     if client is None:
         messagebox.showerror("Calibration", "Open Roblox first.", parent=root)
-        return
+        return None
     grabber = Grabber()
     try:
         frame = grabber.grab(client)
@@ -21,13 +21,13 @@ def select(root: tk.Tk, kind: str, callback) -> None:
         grabber.close()
     if frame is None:
         messagebox.showerror("Calibration", "Could not capture Roblox.", parent=root)
-        return
+        return None
     scale = min(1.0, 1100 / client.w, 700 / client.h)
     width, height = round(client.w * scale), round(client.h * scale)
     preview = cv2.resize(frame, (width, height), interpolation=cv2.INTER_AREA)
     ok, png = cv2.imencode(".png", preview)
     if not ok:
-        return
+        return None
     win = tk.Toplevel(root)
     win.title("Click cast point" if kind == "point" else "Drag around the indicator")
     win.resizable(False, False)
@@ -72,3 +72,4 @@ def select(root: tk.Tk, kind: str, callback) -> None:
     canvas.bind("<ButtonPress-1>", press)
     canvas.bind("<B1-Motion>", move)
     canvas.bind("<ButtonRelease-1>", release)
+    return win

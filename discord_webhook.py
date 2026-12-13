@@ -77,7 +77,7 @@ class DiscordWebhook:
 
     def enqueue(self, kind: str, stats: dict, *, message: str = "", item: str = "",
                 rarity: str = "", screenshot: bytes | None = None) -> bool:
-        if kind not in {"Start", "Stop", "Pause", "Alert", "Notable Catch"}:
+        if kind not in {"Start", "Stop", "Pause", "Alert", "Notable Catch", "Test"}:
             raise ValueError("Unsupported notification kind")
         with self._lock:
             if not self._url:
@@ -122,9 +122,12 @@ class DiscordWebhook:
                          {"name": "Catch count", "value": str(catches), "inline": True},
                          {"name": "Session duration", "value": elapsed, "inline": True},
                      ]}
-        else:
+        elif notice.kind == "Alert":
             embed = {"title": "Fishing Needs Your Attention", "color": 0xD4483B,
                      "description": plain(notice.message)}
+        else:
+            embed = {"title": "Fishing Alerts Connected", "color": 0x2E8B57,
+                     "description": "Test notification delivered successfully."}
         payload = {"allowed_mentions": {"parse": []}, "embeds": [embed]}
         if notice.screenshot is None:
             body = json.dumps(payload).encode("utf-8")

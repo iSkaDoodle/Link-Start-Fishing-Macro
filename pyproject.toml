@@ -9,7 +9,7 @@ description = "Screen-aware Roblox fishing macro for Windows"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
-authors = [{name = "Daniel John Basilan", email = "basilandj@gmail.com"}]
+authors = [{name = "iSkaDoodle"}]
 dependencies = [
   "opencv-python>=4.10,<5.1",
   "numpy>=2.0,<3",
@@ -19,7 +19,6 @@ dependencies = [
 classifiers = ["Operating System :: Microsoft :: Windows", "Programming Language :: Python :: 3"]
 
 [project.urls]
-Homepage = "https://iskadoodle.github.io/developer-portfolio/"
 Repository = "https://github.com/iSkaDoodle/Link-Start-Fishing-Macro"
 Author = "https://github.com/iSkaDoodle"
 

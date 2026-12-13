@@ -11,7 +11,7 @@
   "reel_end_debounce_s": 0.12,
   "retry_settle_s": 0.3,
   "max_consecutive_failures": 5,
-  "dry_run": true,
+  "dry_run": false,
   "topmost": true,
   "webhook_url": "",
   "notify_session_summary": true,
@@ -20,5 +20,6 @@
   "include_screenshot": false,
   "water_roi": {"x": 0.08, "y": 0.15, "w": 0.84, "h": 0.60},
   "reel_roi": {"x": 0.20, "y": 0.62, "w": 0.60, "h": 0.24},
-  "cast_point": {"x": 0.50, "y": 0.44}
+  "cast_point": {"x": 0.50, "y": 0.44},
+  "calibrated": {"cast_point": false, "water_roi": false, "reel_roi": false}
 }

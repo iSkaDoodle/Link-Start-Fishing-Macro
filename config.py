@@ -19,7 +19,7 @@ DEFAULT = {
     "reel_end_debounce_s": 0.12,
     "retry_settle_s": 0.3,
     "max_consecutive_failures": 5,
-    "dry_run": True,
+    "dry_run": False,
     "topmost": True,
     "webhook_url": "",
     "notify_session_summary": True,
@@ -29,6 +29,7 @@ DEFAULT = {
     "water_roi": {"x": 0.08, "y": 0.15, "w": 0.84, "h": 0.60},
     "reel_roi": {"x": 0.20, "y": 0.62, "w": 0.60, "h": 0.24},
     "cast_point": {"x": 0.50, "y": 0.44},
+    "calibrated": {"cast_point": False, "water_roi": False, "reel_roi": False},
 }
 
 
@@ -64,6 +65,9 @@ def validate(value: dict) -> dict:
     point = cfg["cast_point"]
     if set(point) != {"x", "y"} or any(type(v) not in (int, float) or not 0 <= v <= 1 for v in point.values()):
         raise ValueError("cast_point must be inside the client")
+    markers = cfg["calibrated"]
+    if set(markers) != {"cast_point", "water_roi", "reel_roi"} or any(type(v) is not bool for v in markers.values()):
+        raise ValueError("calibrated must contain boolean flags for all three areas")
     return cfg
 
 

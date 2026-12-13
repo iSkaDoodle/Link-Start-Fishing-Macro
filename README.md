@@ -1,6 +1,6 @@
 # Link Start Fishing Macro
 
-A Windows desktop helper for a Roblox fishing minigame. It captures the Roblox client, watches for a bite and reel track, and steers the catch bar toward the fish marker. It pauses on focus loss, capture failure, blocking popups, or unrecognized reel cues. The first run is **dry run**: intended actions are logged without sending input.
+A Windows desktop helper for a Roblox fishing minigame. It captures the Roblox client, watches for a bite and reel track, and steers the catch bar toward the fish marker. It pauses on focus loss, capture failure, blocking popups, or unrecognized reel cues. Live input is enabled by default; turn on **Test Mode (Dry Run)** to inspect intended actions without sending mouse or keyboard input.
 
 ## Requirements and installation
 
@@ -20,12 +20,14 @@ python main.py
 
 ## Configure and use
 
-1. Set the rod hotbar digit. In Roblox, position the character for fishing.
-2. Use **Cast point**, **Bite area**, and **Reel track** to calibrate against a screenshot of your client. The bite area should cover possible bobber positions. The reel area must contain the full dark track and orange progress strip.
+1. On **Dashboard**, set the rod hotbar slot. In Roblox, position the character for fishing.
+2. Use **Cast Point**, **Bite Area**, and **Reel Track** in the calibration card. Each area shows **✓** after calibration or **•** when unset. The bite area should cover possible bobber positions. The reel area must contain the full dark track and orange progress strip.
 3. Press **F9** for Screen Check on idle, bite, and reel screens. Confirm it reports the expected cues. Check recorded examples and unknown screens before live unattended use.
 4. Press **F7** to start. If the panel has focus, it gives you three seconds to focus Roblox. Press **F8** to stop and release held mouse input. A pause requires a new explicit start.
-5. After dry-run observations look correct, uncheck **Dry run** and save settings to permit live input.
-6. Optionally enter a Discord webhook URL and choose which notices to send. The URL stays in ignored local `config.json`. **Report notable catch** asks you for the item and rarity after a confirmed catch; the macro does not infer these names from the screen. Using this button while a live run is active takes focus from Roblox and pauses the run, so report catches after stopping or pausing.
+5. **Test Mode** is optional and off by default. Turn it on for a dry run, then save. Turn it off and save again when ready for live input. The dashboard shows **DRY RUN ACTIVE** or **LIVE INPUT ENABLED**.
+6. On **Discord Alerts**, optionally enter a webhook URL and choose notification types. **Test Webhook** sends a simple connection notice. Enter the fish or item name and optional rarity to **Report Notable Catch** after a confirmed catch; the macro does not infer names from the screen. Opening the panel during a live run takes focus from Roblox and pauses it.
+7. Use **Advanced Tuning** for timers and reel tracking. **Restore Defaults** resets only those tuning values. **Save Settings** stays available below every tab.
+8. Click **Mini** to shrink the panel to a small status and Start/Stop HUD; click **Expand** to return to the full tabs. F7, F8, and F9 remain available globally in either view.
 
 The panel shows state, pause reason, catches, attempts, and failed attempts. Screen Check never sends input. The macro will stop after five consecutive failed attempts by default.
 
@@ -36,7 +38,7 @@ The panel shows state, pause reason, catches, attempts, and failed attempts. Scr
 | Setting | Purpose | Default |
 | --- | --- | --- |
 | `rod_key` | Rod hotbar digit | `3` |
-| `dry_run` | Log actions without input | `true` |
+| `dry_run` | Log actions without input when Test Mode is on | `false` |
 | `cast_settle_s` | Wait after equipping | `1.0` |
 | `bite_timeout_s` | Wait before retrieving and retrying | `20.0` |
 | `reel_timeout_s` | Limit one reel attempt | `60.0` |
@@ -63,4 +65,4 @@ For educational and personal automation experimentation. You are responsible for
 
 ## Author & Credits
 
-Developed by **Daniel John Basilan (@iSkaDoodle)**. See [GitHub](https://github.com/iSkaDoodle) and the [developer portfolio](https://iskadoodle.github.io/developer-portfolio/). Licensed under the [MIT License](LICENSE).
+Developed by [iSkaDoodle](https://github.com/iSkaDoodle). Licensed under the [MIT License](LICENSE).
