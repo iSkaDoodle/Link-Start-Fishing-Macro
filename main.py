@@ -47,7 +47,7 @@ CALIBRATION = (
 class App(tk.Tk):
     def __init__(self) -> None:
         super().__init__()
-        self.title("Link Start Fishing v1.0.0 - by iSkaDoodle")
+        self.title("Link Start Fishing v1.1.0 - by iSkaDoodle")
         self.geometry("315x440")
         self.minsize(295, 380)
         self.cfg = load()
