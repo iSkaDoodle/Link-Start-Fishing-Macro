@@ -180,7 +180,7 @@ class App(tk.Tk):
         self.footer = ttk.Frame(shell)
         self.footer.grid(row=3, column=0, sticky="ew")
         ttk.Label(self.footer, text="Credits to: iSkaDoodle", style="Footer.TLabel").pack(side="left")
-        ttk.Label(self.footer, text="v1.0.0", style="Footer.TLabel").pack(side="right")
+        ttk.Label(self.footer, text="v1.1.0", style="Footer.TLabel").pack(side="right")
         self._build_mini()
         self.bind_all("<MouseWheel>", self._scroll_current_tab, add="+")
 
