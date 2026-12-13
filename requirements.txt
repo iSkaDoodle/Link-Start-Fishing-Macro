@@ -1,0 +1,4 @@
+opencv-python>=4.10,<5.1
+numpy>=2.0,<3
+mss>=9,<11
+keyboard>=0.13.5,<0.14

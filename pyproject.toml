@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "link-start-fishing-macro"
+version = "1.0.0"
+description = "Screen-aware Roblox fishing macro for Windows"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{name = "Daniel John Basilan", email = "basilandj@gmail.com"}]
+dependencies = [
+  "opencv-python>=4.10,<5.1",
+  "numpy>=2.0,<3",
+  "mss>=9,<11",
+  "keyboard>=0.13.5,<0.14",
+]
+classifiers = ["Operating System :: Microsoft :: Windows", "Programming Language :: Python :: 3"]
+
+[project.urls]
+Homepage = "https://iskadoodle.github.io/developer-portfolio/"
+Repository = "https://github.com/iSkaDoodle/Link-Start-Fishing-Macro"
+Author = "https://github.com/iSkaDoodle"
+
+[project.scripts]
+link-start-fishing = "main:main"
+
+[tool.setuptools]
+py-modules = ["calibration", "config", "discord_webhook", "engine", "input_win", "main", "vision", "window"]
